@@ -13,7 +13,7 @@ type ctxKey string
 
 const RequestIDKey ctxKey = "requestID"
 
-// LoggingMiddleware добавляет requestID
+// LoggingMiddleware add requestID
 func LoggingMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -39,14 +39,4 @@ func LoggingMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 			)
 		})
 	}
-}
-
-// RequestIDFromContext удобно вытаскивать requestID
-func RequestIDFromContext(ctx context.Context) string {
-	if v := ctx.Value(RequestIDKey); v != nil {
-		if id, ok := v.(string); ok {
-			return id
-		}
-	}
-	return ""
 }
