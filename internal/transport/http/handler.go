@@ -3,6 +3,7 @@ package http
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 
@@ -40,6 +41,11 @@ func (h *Handler) CreateArticle(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) GetArticle(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "id")
+
+	if strings.TrimSpace(id) == "" {
+		http.Error(w, "article id is required", http.StatusBadRequest)
+		return
+	}
 
 	article, err := h.uc.GetByID(id)
 	if err != nil {
