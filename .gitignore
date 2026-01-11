@@ -1,0 +1,20 @@
+# IDE (GoLand, IntelliJ)
+.idea/
+*.iml
+
+# Go build
+/bin/
+/pkg/
+/*.exe
+/*.dll
+/*.so
+/*.dylib
+
+# Go modules
+/go.sum
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
